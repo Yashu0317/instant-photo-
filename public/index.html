@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapFind — Instant Event Photo Sharing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bokeh"><span></span><span></span><span></span><span></span><span></span></div>
+
+  <nav class="nav">
+    <a href="index.html" class="logo"><span class="lens"></span>SNAPFIND</a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#start">Create event</a>
+      <a href="#login">Photographer login</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="viewfinder">
+      <i></i><i></i><i></i><i></i>
+      <div class="vf-info"><span class="rec"><span class="rec-dot"></span>REC</span><span>ISO 400 · f/1.8 · 1/250</span><span>4K</span></div>
+      <div class="focus-box"></div>
+    </div>
+
+    <div class="container">
+      <span class="tag"><span class="rec-dot"></span> AI face match · no app needed</span>
+      <h1>Find <span class="hl">your photos</span><br>in one selfie</h1>
+      <p>Guests scan the event QR code, take a quick selfie, and instantly get only the photos they appear in — ready to download on their phone.</p>
+      <div class="hero-btns">
+        <a href="#start" class="btn btn-primary">📸 Create an event</a>
+        <a href="#how" class="btn btn-ghost">See how it works</a>
+      </div>
+    </div>
+
+    <div class="filmstrip"><div class="film-track" id="filmTrack"></div></div>
+  </header>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="container">
+      <h2 class="section-title reveal">How it works</h2>
+      <p class="section-sub reveal">Four simple steps for every guest at your event.</p>
+      <div class="steps">
+        <div class="step reveal"><div class="ico">🔳</div><h3>Scan the event QR</h3><p>Guests point their phone camera at the QR code on the table card or screen.</p></div>
+        <div class="step reveal"><div class="ico">🤳</div><h3>Scan your face</h3><p>The guest page opens in the browser and takes a quick selfie with the front camera.</p></div>
+        <div class="step reveal"><div class="ico">🧠</div><h3>AI matching</h3><p>Your face is compared with every face in the photographer's uploaded photos.</p></div>
+        <div class="step reveal"><div class="ico">🖼️</div><h3>Get your photos</h3><p>Only the photos you appear in are shown — tap to view, download or share.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATE / LOGIN -->
+  <section id="start">
+    <div class="container grid-2">
+      <div class="card reveal">
+        <h3>Create an event</h3>
+        <p class="hint">For photographers. You'll get a QR code to show guests.</p>
+        <form id="createForm">
+          <div class="field"><label>Event name</label><input name="name" required maxlength="150" placeholder="Priya & Arjun's Wedding"></div>
+          <div class="field"><label>Event date</label><input name="eventDate" type="date"></div>
+          <div class="field"><label>Photographer PIN (min 4 digits)</label><input name="pin" type="password" required minlength="4" inputmode="numeric" placeholder="••••"></div>
+          <button class="btn btn-primary" style="width:100%">Generate QR code</button>
+        </form>
+        <div class="qr-result" id="qrResult">
+          <div class="hint">Event code</div>
+          <div class="code-chip" id="evCode"></div>
+          <img id="qrImg" alt="Event QR code">
+          <p class="hint" id="guestLink"></p>
+          <div class="hero-btns">
+            <a class="btn btn-ghost btn-sm" id="qrDownload" download="event-qr.png">⬇ Download QR</a>
+            <a class="btn btn-primary btn-sm" id="goDash">Upload photos →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" id="login">
+        <h3>Photographer login</h3>
+        <p class="hint">Open the dashboard for an existing event to upload photos.</p>
+        <form id="loginForm">
+          <div class="field"><label>Event code</label><input name="code" required placeholder="A1B2C3" style="text-transform:uppercase"></div>
+          <div class="field"><label>PIN</label><input name="pin" type="password" required placeholder="••••"></div>
+          <button class="btn btn-ghost" style="width:100%">Open dashboard</button>
+        </form>
+        <hr style="border:0;border-top:1px solid var(--line);margin:28px 0">
+        <h3 style="font-size:1.5rem">Are you a guest?</h3>
+        <p class="hint">Just scan the QR code at the event, or enter the code:</p>
+        <form id="guestForm" style="display:flex;gap:10px">
+          <div class="field" style="flex:1;margin:0"><input name="code" required placeholder="Event code" style="text-transform:uppercase"></div>
+          <button class="btn btn-primary">Go</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>SnapFind · Instant event photo sharing · Diploma project</footer>
+
+  <script src="js/common.js"></script>
+  <script>
+    // Film strip frames (duplicated for seamless loop)
+    const emojis = ['💍','🎂','🎉','💃','🎓','🥂','🎤','🌸','👨‍👩‍👧','🎈','📷','🕺'];
+    const grads = ['#ff9a8b,#ff6a88','#a18cd1,#fbc2eb','#f6d365,#fda085','#84fab0,#8fd3f4','#fccb90,#d57eeb','#e0c3fc,#8ec5fc'];
+    const track = $('#filmTrack');
+    const frames = emojis.map((e, i) => `<div class="frame" style="background:linear-gradient(135deg,${grads[i % grads.length]})">${e}</div>`).join('');
+    track.innerHTML = frames + frames;
+
+    initReveal();
+
+    $('#createForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const body = Object.fromEntries(new FormData(e.target));
+      showLoader('Creating event');
+      try {
+        const ev = await api('/api/events', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        sessionStorage.setItem('pin_' + ev.code, body.pin);
+        $('#evCode').textContent = ev.code;
+        $('#qrImg').src = ev.qr;
+        $('#qrDownload').href = ev.qr;
+        $('#guestLink').innerHTML = `Guest link: <a href="${ev.guestUrl}" target="_blank">${ev.guestUrl}</a>`;
+        $('#goDash').href = 'photographer.html?event=' + ev.code;
+        $('#qrResult').classList.add('show');
+        flash();
+        toast('Event created! Save your code & PIN.', 'ok');
+      } catch (err) { toast(err.message, 'error'); }
+      hideLoader();
+    });
+
+    $('#loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const code = e.target.code.value.trim().toUpperCase(), pin = e.target.pin.value;
+      try {
+        await api(`/api/events/${code}/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin }) });
+        sessionStorage.setItem('pin_' + code, pin);
+        location.href = 'photographer.html?event=' + code;
+      } catch (err) { toast(err.message, 'error'); }
+    });
+
+    $('#guestForm').addEventListener('submit', e => {
+      e.preventDefault();
+      location.href = 'guest.html?event=' + e.target.code.value.trim().toUpperCase();
+    });
+  </script>
+</body>
+</html>

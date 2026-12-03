@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find My Photos — SnapFind</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bokeh"><span></span><span></span><span></span><span></span><span></span></div>
+
+  <nav class="nav">
+    <a href="index.html" class="logo"><span class="lens"></span>SNAPFIND</a>
+  </nav>
+
+  <main class="guest-wrap">
+    <span class="tag"><span class="rec-dot"></span> Guest access</span>
+    <h1 class="event-name" id="evName">Loading event…</h1>
+    <p class="hint" id="evMeta" style="color:var(--muted)"></p>
+
+    <!-- progress: 1 scan QR, 2 face scan, 3 matching, 4 your photos -->
+    <div class="progress">
+      <div class="bar" id="pBar"></div>
+      <div class="p-step done"><b>✓</b>Scan QR</div>
+      <div class="p-step" data-s="2"><b>2</b>Face scan</div>
+      <div class="p-step" data-s="3"><b>3</b>Matching</div>
+      <div class="p-step" data-s="4"><b>4</b>Your photos</div>
+    </div>
+
+    <!-- Panel 1: guest profile -->
+    <div class="panel card show" id="panelProfile">
+      <h3>Create your guest profile</h3>
+      <p class="hint">Enter your name, then take a quick selfie so we can find you in the event photos.</p>
+      <form id="profileForm" style="text-align:left">
+        <div class="field"><label>Your name</label><input name="name" maxlength="100" placeholder="Your name" required></div>
+        <div class="field"><label>Phone (optional)</label><input name="phone" type="tel" maxlength="20" placeholder="+91 …"></div>
+        <button class="btn btn-primary" style="width:100%">🤳 Start face scan</button>
+      </form>
+      <button class="btn btn-ghost btn-sm" id="refreshBtn" style="margin-top:14px;display:none">🔄 Welcome back — refresh my photos</button>
+    </div>
+
+    <!-- Panel 2: camera -->
+    <div class="panel" id="panelCamera">
+      <div class="cam-box" id="camBox">
+        <video id="video" autoplay playsinline muted></video>
+        <div class="face-guide"></div>
+        <div class="scan-line"></div>
+        <div class="cam-hud"><span>● LIVE</span><span>FACE ID</span></div>
+        <div class="cam-status" id="camStatus">Starting camera…</div>
+      </div>
+      <p class="hint" style="color:var(--muted);margin-bottom:18px">Look straight at the camera in good light. Remove sunglasses or masks.</p>
+      <button class="shutter-btn" id="captureBtn" disabled aria-label="Capture"><span></span></button>
+      <div><button class="btn btn-ghost btn-sm" id="cancelCam" style="margin-top:18px">Cancel</button></div>
+    </div>
+
+    <!-- Panel 3: results -->
+    <div class="panel" id="panelResults">
+      <h3 class="event-name" style="font-size:2.2rem" id="resultTitle"></h3>
+      <p class="hint" style="color:var(--muted)">Tap a photo to view and download.</p>
+      <div class="gallery" id="gallery"></div>
+      <div class="hero-btns" style="margin-top:26px">
+        <button class="btn btn-ghost btn-sm" id="rescanBtn">🔁 Scan again</button>
+        <button class="btn btn-primary btn-sm" id="refreshBtn2">🔄 Check for new photos</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/guest.js"></script>
+</body>
+</html>

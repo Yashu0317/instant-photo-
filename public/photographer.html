@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photographer Dashboard — SnapFind</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bokeh"><span></span><span></span><span></span><span></span><span></span></div>
+
+  <nav class="nav">
+    <a href="index.html" class="logo"><span class="lens"></span>SNAPFIND</a>
+    <div class="nav-links"><a href="#" id="logout">Log out</a></div>
+  </nav>
+
+  <main class="container dash">
+    <!-- left: event + QR -->
+    <aside class="card qr-card">
+      <span class="tag"><span class="rec-dot"></span> Live event</span>
+      <h3 id="evName" style="margin-top:12px">Loading…</h3>
+      <div class="code-chip" id="evCode"></div>
+      <img id="qrImg" alt="Event QR code">
+      <div class="stats">
+        <div class="stat"><b id="statPhotos">0</b><span>Photos</span></div>
+        <div class="stat"><b id="statFaces">0</b><span>Faces</span></div>
+      </div>
+      <a class="btn btn-ghost btn-sm" id="qrDownload" download="event-qr.png" style="width:100%">⬇ Download QR</a>
+      <a class="btn btn-ghost btn-sm" id="guestPreview" target="_blank" style="width:100%;margin-top:10px">👀 Open guest page</a>
+    </aside>
+
+    <!-- right: upload + gallery -->
+    <section style="padding:0">
+      <div class="card">
+        <h3>Upload photos</h3>
+        <p class="hint">Faces are detected in your browser and saved with each photo, so guests can be matched instantly.</p>
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept="image/*" multiple hidden>
+          <div class="big">🎞️</div>
+          <p><b>Drop photos here</b> or click to choose</p>
+          <p class="hint" style="margin:4px 0 0">Any image · any size · large camera files welcome</p>
+        </label>
+        <div class="upload-bar" id="uploadBar"><div></div></div>
+        <div class="upload-log" id="uploadLog"></div>
+      </div>
+
+      <div class="card" style="margin-top:26px">
+        <h3>Event gallery</h3>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/photographer.js"></script>
+</body>
+</html>
